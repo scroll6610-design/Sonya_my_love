@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Сони ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050307;color:white;
+ font-family:Georgia,serif;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;text-align:center;
+}
+#stars{position:fixed;inset:0;pointer-events:none}
+main{position:relative;z-index:2;padding:25px;width:100%}
+h1{font-size:30px;font-weight:normal;color:#ff9fca}
+p{color:#d8b8cb;font-size:17px;line-height:1.7}
+button{
+ background:linear-gradient(135deg,#f36ca8,#a82b75);
+ border:1px solid #ffacd4;border-radius:30px;
+ color:white;padding:16px 30px;font-size:17px;
+ margin-top:20px;box-shadow:0 0 25px #e84d9b66;
+}
+#gift{display:none}
+#flower{width:min(90vw,390px);height:390px;display:block;margin:auto}
+.message{opacity:0;transition:opacity 3s;margin-top:10px}
+.show .message{opacity:1}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<main id="intro">
+ <h1>Для тебя, Соня ❤️</h1>
+ <p>Я приготовил кое-что особенное.<br>
+ Это маленький подарок от меня.</p>
+ <button onclick="openGift()">Открыть подарок ❤️</button>
+</main>
+<main id="gift" >
+ <canvas id="flower"></canvas>
+ <div class="message" id="message">
+  <h1>Моей любимой Соне</h1>
+  <p>
+   Даже когда между нами расстояние,<br>
+   ты остаёшься самым тёплым человеком<br>
+   в моей жизни.
+  </p>
+  <p>
+   Я обязательно вернусь домой,<br>
+   и впереди у нас будет ещё столько<br>
+   счастливых моментов вместе.
+  </p>
+  <h1>Я тебя люблю ❤️</h1>
+  <p>Навсегда твой.</p>
+ </div>
+</main>
+<script>
+const bg=document.getElementById('stars');
+const b=bg.getContext('2d');
+let stars=[];
+function resize(){
+ bg.width=innerWidth;bg.height=innerHeight;
+ stars=Array.from({length:90},()=>({
+ x:Math.random()*bg.width,y:Math.random()*bg.height,
+ s:Math.random()*2+0.5,a:Math.random()
+ }));
+}
+resize();addEventListener('resize',resize);
+function sky(){
+ b.clearRect(0,0,bg.width,bg.height);
+ stars.forEach(s=>{
+ s.a+=0.015;
+ b.globalAlpha=.3+Math.abs(Math.sin(s.a))*.7;
+ b.fillStyle='#ffacd8';
+ b.fillRect(s.x,s.y,s.s,s.s);
+ });
+ b.globalAlpha=1;
+ requestAnimationFrame(sky);
+}
+sky();
+
+function openGift(){
+ document.getElementById('intro').style.display='none';
+ document.getElementById('gift').style.display='block';
+ setTimeout(()=>document.getElementById('message').classList.add('show'),3500);
+ drawFlower();
+}
+
+function drawFlower(){
+ const c=document.getElementById('flower');
+ const ctx=c.getContext('2d');
+ const size=390;
+ c.width=size*2;c.height=size*2;
+ ctx.scale(2,2);
+ let t=0;
+ const chars=['✿','♥','✦','·','❀','✧'];
+ function frame(){
+  ctx.clearRect(0,0,size,size);
+  ctx.save();
+  ctx.translate(size/2,size/2);
+  ctx.rotate(Math.sin(t*.3)*.06);
+  for(let layer=0;layer<4;layer++){
+   for(let i=0;i<720;i++){
+    let a=i/720*Math.PI*2;
+    let r=15+layer*14+Math.sin(a*5+layer)*10;
+    let x=Math.cos(a)*r*(1+layer*.75);
+    let y=Math.sin(a)*r*(1+layer*.75);
+    let spiral=i/720*Math.PI*12;
+    x+=Math.cos(spiral)*layer*9;
+    y+=Math.sin(spiral)*layer*9;
+    ctx.fillStyle=layer%2?'#ff8fc9':'#ffb6df';
+    ctx.globalAlpha=.35+Math.sin(i*.1+t)*.3;
+    ctx.font=(10+layer*2)+'px serif';
+    ctx.fillText(chars[i%chars.length],x,y);
+   }
+  }
+  ctx.restore();
+  ctx.globalAlpha=1;
+  t+=.012;
+  requestAnimationFrame(frame);
+ }
+ frame();
+}
+</script>
+</body>
+</html>
