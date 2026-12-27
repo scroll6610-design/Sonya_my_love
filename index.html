@@ -27,6 +27,29 @@ button{
 #flower{width:min(90vw,390px);height:390px;display:block;margin:auto}
 .message{opacity:0;transition:opacity 3s;margin-top:10px}
 .message.show{opacity:1}
+.heart{
+  position:fixed;
+  bottom:-40px;
+  color:#ff234f;
+  font-size:22px;
+  pointer-events:none;
+  z-index:1;
+  animation:heartFloat 8s linear forwards;
+  text-shadow:0 0 12px #ff174f;
+}
+
+@keyframes heartFloat{
+  0%{
+    transform:translateY(0) rotate(0deg) scale(.7);
+    opacity:0;
+  }
+  15%{opacity:1}
+  85%{opacity:.8}
+  100%{
+    transform:translateY(-110vh) rotate(35deg) scale(1.4);
+    opacity:0;
+  }
+}
 </style>
 </head>
 <body>
@@ -79,7 +102,19 @@ function sky(){
  requestAnimationFrame(sky);
 }
 sky();
+function createHeart(){
+ const heart=document.createElement('div');
+ heart.className='heart';
+ heart.textContent='♥';
+ heart.style.left=Math.random()*100+'vw';
+ heart.style.fontSize=(14+Math.random()*22)+'px';
+ heart.style.animationDuration=(6+Math.random()*5)+'s';
+ document.body.appendChild(heart);
 
+ setTimeout(()=>heart.remove(),11000);
+}
+
+setInterval(createHeart,500);
 function openGift(){
  document.getElementById('intro').style.display='none';
  document.getElementById('gift').style.display='block';
