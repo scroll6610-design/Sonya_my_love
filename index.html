@@ -24,7 +24,14 @@ button{
  margin-top:20px;box-shadow:0 0 25px #e84d9b66;
 }
 #gift{display:none}
-#flower{width:min(90vw,390px);height:390px;display:block;margin:auto}
+#flower{
+ width:min(94vw,420px);
+ height:auto;
+ aspect-ratio:1/1;
+ display:block;
+ margin:0 auto;
+ overflow:visible;
+}
 .message{opacity:0;transition:opacity 3s;margin-top:10px}
 .message.show{opacity:1}
 .heart{
@@ -125,7 +132,7 @@ function openGift(){
 function drawFlower(){
  const c=document.getElementById('flower');
  const ctx=c.getContext('2d');
- const size=390;
+ const size=420;
  c.width=size*2;c.height=size*2;
  ctx.scale(2,2);
  let t=0;
